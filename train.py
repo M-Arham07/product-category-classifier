@@ -6,9 +6,7 @@ from torch.utils.data import DataLoader,Dataset
 from utils import get_data,PAD_ID,get_category_maps
 import time
 from transformers import AutoTokenizer,PreTrainedTokenizerBase
-import modal
 import os
-app = modal.App("example-get-started")
 
 
 
@@ -249,7 +247,7 @@ def test(model : ClassifierModel):
         
 
 
-@app.local_entrypoint()
+
 def main():
     model = None
     
