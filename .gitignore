@@ -3,3 +3,4 @@ __pycache__
 *.csv
 .env
 .env.local
+category_classifier.pt

@@ -240,12 +240,20 @@ def test(model : ClassifierModel):
            correct_predictions += (y == predictions).sum().item()
     
     accurracy = (correct_predictions/total) * 100 
-    print(f"Testing Complete, Accurracy: {accurracy:.2f}")  
+    print("::TESTING REPORT::")
+    print(f"Correct Predictions: {correct_predictions}/{total} ")
+    print("Accurracy: ",accurracy)
            
            
         
         
-
+def load_existing_model() -> ClassifierModel:
+    checkpoint = torch.load("category_classifier.pt",map_location=DEVICE)
+        
+    model = ClassifierModel(checkpoint["vocab_size" ]).to(DEVICE)
+    model.load_state_dict(checkpoint["model_state_dict"])
+    
+    return model
 
 
 def main():
@@ -253,10 +261,9 @@ def main():
     
     if Path("category_classifier.pt").is_file():
         print("Using existing model")
-        checkpoint = torch.load("category_classifier.pt",map_location=DEVICE)
         
-        model = ClassifierModel(checkpoint["vocab_size" ]).to(DEVICE)
-        model.load_state_dict(checkpoint["model_state_dict"])
+        model = load_existing_model()
+        
     else:
         start = time.perf_counter()
         model = train()   
